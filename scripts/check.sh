@@ -10,6 +10,14 @@ if ! grep -q 'add_card' "$root/plugins/teamcare-sprint/commands/board-add.md" 2>
   echo "FAIL: commands/board-add.md must exist and use add_card" >&2
   exit 1
 fi
+if ! grep -q 'update_card' "$root/plugins/teamcare-sprint/commands/update.md" 2>/dev/null; then
+  echo "FAIL: commands/update.md must exist and use update_card" >&2
+  exit 1
+fi
+if ! grep -q 'send_eod' "$root/plugins/teamcare-sprint/commands/eod.md" 2>/dev/null || ! grep -q 'preview' "$root/plugins/teamcare-sprint/commands/eod.md"; then
+  echo "FAIL: commands/eod.md must exist and preview send_eod before posting" >&2
+  exit 1
+fi
 
 # Plugin tools are named mcp__plugin_teamcare-sprint_teamcare-sprint__*; none may be pre-allowed.
 if grep -rEn --exclude-dir=.git --exclude=check.sh 'teamcare-sprint__' "$root"; then

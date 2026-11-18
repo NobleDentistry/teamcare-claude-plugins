@@ -1,6 +1,6 @@
 {
   "name": "teamcare-sprint",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Work alongside the TeamCare Sprint Board from Claude Code: see your week, keep cards current and write your EOD.",
   "author": {
     "name": "TeamCare"
