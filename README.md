@@ -17,9 +17,20 @@ In Claude Code:
 
 ### First run
 
-1. Run `/mcp`, pick **teamcare-sprint**, and sign in with your TeamCare Google account. Approve the "Connect Claude Code" screen.
-2. Try `/my-week`.
+1. Run `/mcp`, pick **plugin:teamcare-sprint:teamcare-sprint**, and sign in with your TeamCare Google account. Approve the "Connect Claude Code" screen.
+2. Try `/teamcare-sprint:my-week` (or just `/my-week` if nothing else uses that name).
 
 If Claude says you're "not linked to a Sprint Board person", sign in once at https://internal.teamcaredental.com. If that doesn't fix it, ask a Sprint admin to add you to the board.
 
-Claude asks before every call to the board. Don't add these tools to your allow list.
+### Commands
+
+- `/teamcare-sprint:my-week [week] [person]`: your week, or a teammate's, in queue order with hours versus capacity.
+- `/teamcare-sprint:board-add [links, names or what came up]`: turns tickets into board cards (normal, small stuff or emergency) assigned to anyone you can plan for. Claude shows the cards as a table and adds them only after you say yes. Needs Sprint Board edit access.
+
+### Updating
+
+```
+/plugin marketplace update teamcare
+```
+
+Claude asks before every call to the board, and always before adding a card. Don't add these tools to your allow list.
