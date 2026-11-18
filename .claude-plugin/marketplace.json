@@ -1,0 +1,16 @@
+{
+  "name": "teamcare",
+  "owner": {
+    "name": "TeamCare"
+  },
+  "metadata": {
+    "description": "TeamCare's internal Claude Code plugins."
+  },
+  "plugins": [
+    {
+      "name": "teamcare-sprint",
+      "source": "./plugins/teamcare-sprint",
+      "description": "Work alongside the TeamCare Sprint Board: see your week, keep cards current and write your EOD."
+    }
+  ]
+}

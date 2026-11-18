@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "teamcare-sprint": {
+      "type": "http",
+      "url": "https://internal.teamcaredental.com/api/mcp"
+    }
+  }
+}
