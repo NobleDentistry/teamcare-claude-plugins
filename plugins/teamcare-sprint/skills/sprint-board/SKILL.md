@@ -29,7 +29,7 @@ The Sprint Board lives in the Internal Team Hub (https://internal.teamcaredental
 5. **Changes Claude can make, each only after the person confirms the exact change:**
    - `add_card`: new cards (`/teamcare-sprint:board-add`).
    - `update_card`: progress and landing stage (`/teamcare-sprint:update`); `undo_update` reverses one.
-   - `log_hours`: add hours to a day, on a card or a label like meeting or review.
+   - `log_hours`: add hours to a day on a card (meeting or review time goes on the card it was about, as Leading).
    - `send_eod`: posts the EOD to Slack as the person (`/teamcare-sprint:eod`). Always call it with `preview: true` first and show the exact text and channel; post with `preview: false` only after a clear yes.
 
    Moving cards between weeks, reordering, re-estimating or reassigning isn't available from Claude yet: point them to the Hub (https://internal.teamcaredental.com/sprint-board/me).
