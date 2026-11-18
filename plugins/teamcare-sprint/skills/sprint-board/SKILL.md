@@ -26,9 +26,25 @@ The Sprint Board lives in the Internal Team Hub (https://internal.teamcaredental
 2. For "my week" questions, use `my_week`. For someone else's week, use `team_week` with `person`.
 3. To match work to a card, use `find_card`, first with the ClickUp ID (e.g. `868mwe1h4`), then with words from the title.
 4. **Never invent hours, dates or estimates.** Ask the person, or use the ClickUp estimate and say that's where it came from.
-5. **The board is read-only from Claude for now.** If the person asks to add, move, finish or reorder a card, say this isn't available from Claude yet, and point them to their page on the Hub (https://internal.teamcaredental.com/sprint-board/me).
+5. **Changes Claude can make, each only after the person confirms the exact change:**
+   - `add_card`: new cards (`/teamcare-sprint:board-add`).
+   - `update_card`: progress and landing stage (`/teamcare-sprint:update`); `undo_update` reverses one.
+   - `log_hours`: add hours to a day on a card (meeting or review time goes on the card it was about, as Leading).
+   - `send_eod`: posts the EOD to Slack as the person (`/teamcare-sprint:eod`). Always call it with `preview: true` first and show the exact text and channel; post with `preview: false` only after a clear yes.
+
+   Moving cards between weeks, reordering, re-estimating or reassigning isn't available from Claude yet: point them to the Hub (https://internal.teamcaredental.com/sprint-board/me).
 6. If a tool returns an error, quote it exactly, then explain it in plain words. Never work around it.
 7. **Patient privacy:** only ever use patient IDs, never patient names, in anything you write about board work, including EODs and ticket text.
+
+## Something came up
+
+When work appears mid-conversation (a bug report, a customer emergency, a request from Slack) and the person wants it on the board, follow `/teamcare-sprint:board-add`: propose one table of cards with owners, hours, week and kind, get a yes, then call `add_card` once per card. "Give this to Ameer as an emergency" means kind `emergency` with owner Ameer; an emergency goes to the top of that person's queue and pushes their other cards down.
+
+## Through the day
+
+- Finished a ticket or opened a PR: propose an `update_card` (100% and PR open together if needed).
+- Spent time on something: offer to `log_hours` when the person mentions it.
+- End of day: follow `/teamcare-sprint:eod`. Use `my_day` to see what's logged and whether today's EOD already went out.
 
 ## How to show a week
 
@@ -36,5 +52,5 @@ Keep it short:
 
 - One line per card, in the order the tool returns them: title, hours, status/landing, and the ClickUp link if there is one. Mark emergency, small stuff, deferred and frozen cards.
 - Then one line: planned hours versus capacity (and days off, if any).
-- Then the next card to work on: the first card that isn't built or deferred.
+- Then the next card to work on: the first card whose status isn't `done` and that isn't deferred.
 - If planned hours exceed capacity, say by how much.
