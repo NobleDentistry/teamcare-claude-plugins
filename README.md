@@ -27,7 +27,8 @@ If Claude says you're "not linked to a Sprint Board person", sign in once at htt
 - `/teamcare-sprint:my-week [week] [person]`: your week, or a teammate's, in queue order with hours versus capacity.
 - `/teamcare-sprint:board-add [links, names or what came up]`: turns tickets into board cards (normal, small stuff or emergency) assigned to anyone you can plan for. Claude shows the cards as a table and adds them only after you say yes. Needs Sprint Board edit access.
 - `/teamcare-sprint:update [card] [what changed]`: sets a card's progress or landing stage (PR open, ready, deployed), with undo.
-- `/teamcare-sprint:eod [date]`: fills in today's hours, drafts your EOD, shows you the exact message, and posts it to your EOD channel in Slack as you only after you say yes.
+- `/teamcare-sprint:eod [date]`: fills in today's hours, drafts your EOD, shows you the exact message, and posts it to your EOD channel in Slack as you only after you say yes. Pass a date to close a day you missed (this week or last).
+- `/teamcare-sprint:days-off [who] [dates]`: adds or removes days off for anyone (Sprint admins only). Paste a TimeBot request and Claude reads it.
 
 ### Updating
 
