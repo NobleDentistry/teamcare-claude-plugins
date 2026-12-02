@@ -30,7 +30,8 @@ The Sprint Board lives in the Internal Team Hub (https://internal.teamcaredental
    - `add_card`: new cards (`/teamcare-sprint:board-add`).
    - `update_card`: progress and landing stage (`/teamcare-sprint:update`); `undo_update` reverses one.
    - `log_hours`: add hours to a day on a card (meeting or review time goes on the card it was about, as Leading).
-   - `send_eod`: posts the EOD to Slack as the person (`/teamcare-sprint:eod`). Always call it with `preview: true` first and show the exact text and channel; post with `preview: false` only after a clear yes.
+   - `send_eod`: posts the EOD to Slack as the person (`/teamcare-sprint:eod`). Always call it with `preview: true` first and show the exact text and channel; post with `preview: false` only after a clear yes. A past working day this week or last week that has no EOD yet can still be closed late with `date`.
+   - `set_days_off`: add or remove days off (`/teamcare-sprint:days-off`); Sprint admins only. Only use `remove: true` when asked.
 
    Moving cards between weeks, reordering, re-estimating or reassigning isn't available from Claude yet: point them to the Hub (https://internal.teamcaredental.com/sprint-board/me).
 6. If a tool returns an error, quote it exactly, then explain it in plain words. Never work around it.
@@ -44,7 +45,8 @@ When work appears mid-conversation (a bug report, a customer emergency, a reques
 
 - Finished a ticket or opened a PR: propose an `update_card` (100% and PR open together if needed).
 - Spent time on something: offer to `log_hours` when the person mentions it.
-- End of day: follow `/teamcare-sprint:eod`. Use `my_day` to see what's logged and whether today's EOD already went out.
+- End of day: follow `/teamcare-sprint:eod`. Use `my_day` to see what's logged and whether today's EOD already went out. If it's past midnight for the person and yesterday has no EOD, offer to close yesterday instead.
+- Someone's out (sick, vacation, a TimeBot request pasted in): follow `/teamcare-sprint:days-off`.
 
 ## How to show a week
 
