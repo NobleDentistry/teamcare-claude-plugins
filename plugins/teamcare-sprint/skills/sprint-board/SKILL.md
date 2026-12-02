@@ -23,19 +23,24 @@ The Sprint Board lives in the Internal Team Hub (https://internal.teamcaredental
 ## How to work
 
 1. **Start with `whoami`.** If it says the person isn't linked to a Sprint Board person, show that message and stop.
-2. For "my week" questions, use `my_week`. For someone else's week, use `team_week` with `person`.
+2. For "my week" questions, use `my_week`. For someone else's week, use `team_week` with `person`. To see who's on the board, their capacity and days off, use `list_people`.
 3. To match work to a card, use `find_card`, first with the ClickUp ID (e.g. `868mwe1h4`), then with words from the title.
 4. **Never invent hours, dates or estimates.** Ask the person, or use the ClickUp estimate and say that's where it came from.
 5. **Changes Claude can make, each only after the person confirms the exact change:**
-   - `add_card`: new cards (`/teamcare-sprint:board-add`).
+   - `add_card`: new cards (`/teamcare-sprint:board-add`). Optional `position` (`"top"`, `"bottom"` or `{ "before": "<card id>" }`) places it in each owner's queue; leave it out and an emergency goes to the top, anything else to the end. Optional `due_day` (YYYY-MM-DD) sets the card's due date.
+   - `move_card`: re-rank a card (`position`) or push it to a later Monday (`week`). Use the card id from `my_week`, `team_week` or `find_card`. It never moves a card to an earlier week, and a week planned by the day must be changed in the Hub.
    - `update_card`: progress and landing stage (`/teamcare-sprint:update`); `undo_update` reverses one.
    - `log_hours`: add hours to a day on a card (meeting or review time goes on the card it was about, as Leading).
-   - `send_eod`: posts the EOD to Slack as the person (`/teamcare-sprint:eod`). Always call it with `preview: true` first and show the exact text and channel; post with `preview: false` only after a clear yes. A past working day this week or last week that has no EOD yet can still be closed late with `date`.
+   - `send_eod`: posts the EOD to Slack as the person (`/teamcare-sprint:eod`). Always call it with `preview: true` first and show the exact text and channel; post with `preview: false` only after a clear yes. A past working day this week or last week that has no EOD yet can still be closed late with `date`. Its `cards` input adds a per-card note, Loom (`loom.com/share`) and up to 3 GitHub (NobleDentistry) or ClickUp links.
+   - `screenshot_upload_url` + `screenshot_confirm`: attach a PNG or JPEG screenshot (5 MB, 5 per card per day) to one of the person's EOD cards, uploaded with the returned `curl` command. Only after the person confirms each file.
    - `set_days_off`: add or remove days off (`/teamcare-sprint:days-off`); Sprint admins only. Only use `remove: true` when asked.
 
-   Moving cards between weeks, reordering, re-estimating or reassigning isn't available from Claude yet: point them to the Hub (https://internal.teamcaredental.com/sprint-board/me).
+   Placement rules: emergencies always sit above other cards; small stuff is its own queue; `before` must name a card in that owner's queue for that week. Anyone can place cards in their own queue; captains and Sprint admins can place them in anyone's. After `add_card` or `move_card`, show the returned queue and name any cards in `no_longer_fits`. Nothing moves to another week by itself: offer a `move_card` for each, and only on a yes. If `add_card` returns `place_error`, the card was saved at its default spot; say so and don't add it again.
+
+   Re-estimating or reassigning isn't available from Claude yet: point them to the Hub (https://internal.teamcaredental.com/sprint-board/me).
 6. If a tool returns an error, quote it exactly, then explain it in plain words. Never work around it.
 7. **Patient privacy:** only ever use patient IDs, never patient names, in anything you write about board work, including EODs and ticket text.
+8. **Screenshots:** only from local dev or staging with fake data, never production or real patient data. Say so before uploading any, and don't upload one the person can't confirm meets that.
 
 ## Something came up
 
@@ -43,7 +48,7 @@ When work appears mid-conversation (a bug report, a customer emergency, a reques
 
 ## Through the day
 
-- Finished a ticket or opened a PR: propose an `update_card` (100% and PR open together if needed).
+- Finished a ticket or opened a PR: propose an `update_card` (100% and PR open together if needed). Remember the PR and any screenshots for the EOD.
 - Spent time on something: offer to `log_hours` when the person mentions it.
 - End of day: follow `/teamcare-sprint:eod`. Use `my_day` to see what's logged and whether today's EOD already went out. If it's past midnight for the person and yesterday has no EOD, offer to close yesterday instead.
 - Someone's out (sick, vacation, a TimeBot request pasted in): follow `/teamcare-sprint:days-off`.
