@@ -29,6 +29,7 @@ The Sprint Board lives in the Internal Team Hub (https://internal.teamcaredental
 5. **Changes Claude can make, each only after the person confirms the exact change:**
    - `add_card`: new cards (`/teamcare-sprint:board-add`). Optional `position` (`"top"`, `"bottom"` or `{ "before": "<card id>" }`) places it in each owner's queue; leave it out and an emergency goes to the top, anything else to the end. Optional `due_day` (YYYY-MM-DD) sets the card's due date.
    - `move_card`: re-rank a card (`position`) or push it to a later Monday (`week`). Use the card id from `my_week`, `team_week` or `find_card`. It never moves a card to an earlier week, and a week planned by the day must be changed in the Hub.
+   - `edit_card`: change an existing card's owners (1 to 4, replaces the current ones), estimate (`hours`, 0.5 to 80 in 0.5 steps) or captain (a name, or `null` to clear it). Give only the fields that change. Show the change as before → after (for example "Fix login: owners Ali → Saliha, 6h → 8h") and call it only on a yes. It returns `before` and `after`; to undo, call it again with the `before` values. If it errors that a field didn't change, the person probably can't edit that card: quote the error, and note that any other field in the same call may already have changed.
    - `update_card`: progress and landing stage (`/teamcare-sprint:update`); `undo_update` reverses one.
    - `log_hours`: add hours to a day on a card (meeting or review time goes on the card it was about, as Leading).
    - `send_eod`: posts the EOD to Slack as the person (`/teamcare-sprint:eod`). Always call it with `preview: true` first and show the exact text and channel; post with `preview: false` only after a clear yes. A past working day this week or last week that has no EOD yet can still be closed late with `date`. Its `cards` input adds a per-card note, Loom (`loom.com/share`) and up to 3 GitHub (NobleDentistry) or ClickUp links.
@@ -37,7 +38,7 @@ The Sprint Board lives in the Internal Team Hub (https://internal.teamcaredental
 
    Placement rules: emergencies always sit above other cards; small stuff is its own queue; `before` must name a card in that owner's queue for that week. Anyone can place cards in their own queue; captains and Sprint admins can place them in anyone's. After `add_card` or `move_card`, show the returned queue and name any cards in `no_longer_fits`. Nothing moves to another week by itself: offer a `move_card` for each, and only on a yes. If `add_card` returns `place_error`, the card was saved at its default spot; say so and don't add it again.
 
-   Re-estimating or reassigning isn't available from Claude yet: point them to the Hub (https://internal.teamcaredental.com/sprint-board/me).
+   Changing a card's title, notes, ClickUp link or kind isn't available from Claude yet: point them to the Hub (https://internal.teamcaredental.com/sprint-board/me).
 6. If a tool returns an error, quote it exactly, then explain it in plain words. Never work around it.
 7. **Patient privacy:** only ever use patient IDs, never patient names, in anything you write about board work, including EODs and ticket text.
 8. **Screenshots:** only from local dev or staging with fake data, never production or real patient data. Say so before uploading any, and don't upload one the person can't confirm meets that.
