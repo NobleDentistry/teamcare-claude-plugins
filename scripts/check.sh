@@ -18,6 +18,10 @@ if ! grep -q 'send_eod' "$root/plugins/teamcare-sprint/commands/eod.md" 2>/dev/n
   echo "FAIL: commands/eod.md must exist and preview send_eod before posting" >&2
   exit 1
 fi
+if ! grep -q 'screenshot_confirm' "$root/plugins/teamcare-sprint/commands/eod.md" || ! grep -q 'never production' "$root/plugins/teamcare-sprint/commands/eod.md"; then
+  echo "FAIL: commands/eod.md must confirm screenshot uploads and keep the no-production rule" >&2
+  exit 1
+fi
 if ! grep -q 'set_days_off' "$root/plugins/teamcare-sprint/commands/days-off.md" 2>/dev/null; then
   echo "FAIL: commands/days-off.md must exist and use set_days_off" >&2
   exit 1
